@@ -1,0 +1,38 @@
+=  What is Love-Bags [*WIP*]
+Love-Bags is my simple idea of what an Entity Component System is.
+
+=  To install:
+Just download the folder and require it
+    --if the folder is called lovebags and is in root relative to main.lua
+    local LoveBags = require "lovebags"
+    --you can now do stuff
+
+= How to use Love-Bags
+There are three components of this Entity 
+
+* Bag - The container that holds your entities and systems
+* Entity - The actual entity that you create and add components to
+* System - The part that actually acts on the entities and the components they have.
+
+== Bag
+
+=== To create a Bag:
+
+    --after you load the module
+    local bag = LoveBags.Bag() --gives you a new bag
+    bag:init() --initializes the bag 
+
+=== To use Bag:
+
+After you created a bag you can now add entities and register systems
+
+    bag:addEntity( Entity ) --adds an entity to the bag
+    bag:registerSystem( System ) --adds a system to the bag
+
+After you added everything yo need to update and draw the systems
+
+    function love.update(dt)
+        bag:update( dt ) --Updates the Systems you have registered
+    end 
+
+
